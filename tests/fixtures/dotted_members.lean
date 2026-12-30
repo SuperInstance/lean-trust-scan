@@ -1,0 +1,9 @@
+def a : Nat := Foo.sorryAx
+def b : Nat := Foo.panic
+def c : Nat := Foo.panic!
+def d : Nat := Foo.modifyEnv
+def e : Nat := Foo.setEnv
+def f : Nat := Foo.addDecl
+def g : Nat := Foo.addAndCompile
+def h : Nat := Foo.setMainModule
+def i : Nat := Foo.addDeclCore
