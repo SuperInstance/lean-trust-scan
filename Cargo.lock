@@ -4,4 +4,13 @@ version = 3
 
 [[package]]
 name = "lean-trust-scan"
-version = "0.1.5"
+version = "0.1.6"
+dependencies = [
+ "lexer-conformance-corpus",
+]
+
+[[package]]
+name = "lexer-conformance-corpus"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d45f55ec34d8579b2abb7d9bb8e6e8a6836a4e86e91297c528899130165d4fb"

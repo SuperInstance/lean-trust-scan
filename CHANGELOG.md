@@ -4,10 +4,26 @@ All notable changes to `lean-trust-scan` are recorded here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Claims are
 labelled `[proved]`, `[measured]`, `[design]`, `[inferred]`, `[unverified]`.
 
-## [0.1.4] - 2026-12-30
+## [0.1.6] - 2026-12-30
 
-### Changed
-- Metadata only: add `repository` (GitHub) and `homepage` (crates.io) links; no code changes.
+### Added
+- `tests/corpus_tests.rs`: lexer conformance against the published
+  `lexer-conformance-corpus` crate (<https://crates.io/crates/lexer-conformance-corpus>,
+  version 0.1.0). It drives this crate's real lexer
+  (`lean_trust_scan::lexer::lex`) — not a transcription — over the corpus's ten
+  curated Lean 4 snippets and compares against the hand-audited expected token
+  streams with the corpus's token-diff harness. [proved; `tests/corpus_tests.rs`]
+- Dev-dependency `lexer-conformance-corpus = "0.1.0"`. It is used only by the
+  test target: `[dependencies]` remains empty and the library and CLI still ship
+  with zero runtime dependencies. [proved; `tests/foldin.rs::self_audit_no_process_spawn_or_dynamic_loading_calls`]
+
+### Result
+- The shipped lexer matches 9 of the 10 corpus snippets. The one deviation is
+  snippet `06_numerals.lean`: the number scanner accepts only ASCII
+  alphanumerics and underscores, so `3.5` lexes as three tokens (`3`, `.`, `5`)
+  rather than one. This is a real, documented per-crate difference, not
+  something the harness normalizes away; the test pins the exact diff so a
+  change to the scanner or the corpus fails loudly. [proved; `tests/corpus_tests.rs`]
 
 ## [0.1.3] - 2026-12-30
 

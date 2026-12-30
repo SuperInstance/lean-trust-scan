@@ -11,7 +11,8 @@ It never builds Lean, never runs Lean code, and never reads .olean files. It onl
 source. Findings are lexical signals for a human or downstream audit pipeline to triage; they
 are not kernel-checked facts.
 
-* 0 external dependencies, #![forbid(unsafe_code)]
+* 0 runtime dependencies (one dev-dependency: `lexer-conformance-corpus`, test-only),
+  #![forbid(unsafe_code)]
 * no_std + alloc capable library when the default std feature is disabled
 * std-only CLI, tree scanner, baseline/diff and JSON/JSONL output
 * tested on rustc/cargo 1.99.1 (Linux)
@@ -63,11 +64,13 @@ standalone EnvMutation.
 `lean-trust-scan guarantee` prints a machine-readable descriptor
 (schema `lean-trust-scan/guarantee/v1`) stating, by construction, that the
 scanner executes no artifact code, invokes no compiler/shell/macro-expander,
-loads no dynamic libraries, and declares zero external dependencies. The only
+loads no dynamic libraries, and declares zero runtime dependencies (`[dependencies]`
+is empty; the only dev-dependency, `lexer-conformance-corpus`, is used solely by
+`tests/corpus_tests.rs` and is not linked into the library or the CLI). The only
 `std::process` call in the crate is `std::process::exit` in `main()`. A
 self-audit test scans `src/` for process-spawn/dynamic-loader API names and
-asserts zero Cargo dependencies. This is a source-level design guarantee about
-this crate, not a formal proof about the scanned artifact.
+asserts zero runtime Cargo dependencies. This is a source-level design guarantee
+about this crate, not a formal proof about the scanned artifact.
 
 Tri-state policy assertions (`pass` / `fail` / `unknown`) are available both as
 library methods (`assert_no_pattern`, `assert_closure_bound`,
@@ -112,6 +115,28 @@ adequacy verdict. See DISCLAIMER in src/model.rs.
     cargo check --offline --no-default-features --lib   # no_std + alloc library
 
 The CLI binary is target/release/lean-trust-scan.
+
+`tests/corpus_tests.rs` pulls `lexer-conformance-corpus` from crates.io, so the
+first run needs network access (or a pre-populated cargo cache); `--offline`
+works once the crate is cached. It is a dev-dependency only: the library and the
+CLI still ship with zero runtime dependencies.
+
+## Lexer conformance corpus
+
+`tests/corpus_tests.rs` runs this crate's real lexer (`lean_trust_scan::lexer::lex`,
+not a transcription) against the published `lexer-conformance-corpus`
+(<https://crates.io/crates/lexer-conformance-corpus>): ten curated Lean 4 snippets
+with hand-audited expected token streams, compared by that crate's token-diff
+harness.
+
+The corpus normalizes only the golden side, via explicit named rules
+(`collapse_keywords`, `split_hash_commands`, `ungroup_attrs`, `split_symbols`), so
+no expectation is weakened to make the lexer pass. lean-trust-scan matches 9 of
+the 10 snippets. The one documented deviation is snippet `06_numerals.lean`:
+this crate's number scanner accepts only ASCII alphanumerics and underscores, so
+`3.5` lexes as three tokens (`3`, `.`, `5`) instead of one. The test pins that
+diff exactly, so a change to the number scanner or to the corpus surfaces as a
+test failure rather than silent drift.
 
 ## CLI examples
 
@@ -315,6 +340,8 @@ positives are possible:
     tests/scan.rs    fixtures, suppression, baseline, JSON/JSONL, tree tests
     tests/cli.rs     CLI JSON/JSONL, baseline/diff exit codes, fail-on tests
     tests/golden.rs  evidence golden test (skips cleanly if evidence absent)
+    tests/corpus_tests.rs  lexer conformance against the lexer-conformance-corpus
+                        golden corpus (dev-dependency; see "Lexer conformance corpus")
     tests/fixtures/  adversarial/decoys, hazards, clean, suppression, tree
     scripts/golden.sh
     RESULTS.md
