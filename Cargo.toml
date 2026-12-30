@@ -22,7 +22,6 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "Lean-aware lexer-level static scanner for trust and build hazards in Lean source (heuristic triage; not a trust proof)."
-repository = "https://github.com/SuperInstance/lean-trust-scan"
 homepage = "https://crates.io/crates/lean-trust-scan"
 documentation = "https://docs.rs/lean-trust-scan"
 readme = "README.md"
@@ -38,6 +37,7 @@ categories = [
     "development-tools",
 ]
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/lean-trust-scan"
 
 [features]
 default = ["std"]
