@@ -4,6 +4,13 @@ All notable changes to `lean-trust-scan` are recorded here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Claims are
 labelled `[proved]`, `[measured]`, `[design]`, `[inferred]`, `[unverified]`.
 
+## [0.1.7] - 2027-01-01
+
+### Changed
+- RESULTS.md and FIX-NOTES.md: present-tense "not published" / "unpublished"
+  claims are corrected. The crate was subsequently published on crates.io.
+  Dated 0.1.0 changelog history is unchanged. No code change.
+
 ## [0.1.6] - 2026-12-30
 
 ### Added

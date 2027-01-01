@@ -1,0 +1,262 @@
+ROOTGATE lean-trust-scan msrv=1.70.0 feat=none src=/home/proart/tmp/wt-grok5-prose/.research-cache/rnd/prose/lean-trust-scan
+--- prereg sidecars
+--- prereg md hashes
+=== stable_test
+   Compiling lean-trust-scan v0.1.7 (/home/proart/tmp/rootgate/lean-trust-scan)
+   Compiling lexer-conformance-corpus v0.1.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.48s
+     Running unittests src/lib.rs (target/debug/deps/lean_trust_scan-7ca3fab7cdade804)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/lean_trust_scan-5de6313c8371acfc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-3d24e9bc7d6c8a5e)
+
+running 3 tests
+test cli_clean_exit_and_fail_on ... ok
+test cli_json_text_and_jsonl ... ok
+test cli_baseline_and_diff_gate ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/corpus_tests.rs (target/debug/deps/corpus_tests-400dc6e51a12f5f8)
+
+running 3 tests
+test corpus_snippets_are_all_discovered ... ok
+test lean_trust_scan_lexer_emits_no_diagnostics_on_corpus_snippets ... ok
+test lean_trust_scan_lexer_matches_corpus_except_documented_fractional_numeral ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/foldin.rs (target/debug/deps/foldin-fea8be4cfc08fd2d)
+
+running 9 tests
+test assertions_serialize_in_json ... ok
+test policy_run_policy_and_summary ... ok
+test policy_tri_state_outcomes ... ok
+test cli_deep_baseline_errors_cleanly_not_abort ... ok
+test cli_fail_on_empty_is_error ... ok
+test guarantee_subcommand_prints_machine_readable_descriptor ... ok
+test cli_explicit_symlink_is_followed ... ok
+test self_audit_no_process_spawn_or_dynamic_loading_calls ... ok
+test cli_forbid_eval_and_assert_no_gate_exit_codes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/golden.rs (target/debug/deps/golden-2436df7a99826cac)
+
+running 1 test
+test golden_challenge_results ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/outside_triage.rs (target/debug/deps/outside_triage-7365189c26417082)
+
+running 5 tests
+test f8_suppression_records_carry_file_and_merge_preserves_it ... ok
+test f7_fail_on_any_includes_info_warnings_excludes_info ... ok
+test f2_path_spelling_does_not_break_baseline_fingerprints ... ok
+test f5_partial_macro_rules_elab_rules_detected ... ok
+test f1_coverage_complete_field_and_fail_closed_exit_3 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/regression.rs (target/debug/deps/regression-7999b71e02ebddf2)
+
+running 16 tests
+test bom_prefixed_instance_classifies ... ok
+test env_common_name_use_count_is_lexical ... ok
+test commented_trailing_sorry_is_not_non_trailing ... ok
+test crlf_line_endings_do_not_break_scan ... ok
+test hostile_clean_zero_findings ... ok
+test instance_edges_classify_correctly ... ok
+test dotted_members_zero_findings ... ok
+test io_process_report_only ... ok
+test eval_bang_detected ... ok
+test quote_swallow_finds_sorry ... ok
+test json_deep_nesting_errors_cleanly ... ok
+test indented_instance_as_first_construct ... ok
+test invalid_utf8_file_does_not_abort_tree_scan ... ok
+test indented_instance_after_theorem ... ok
+test unterminated_literals_emit_diagnostics ... ok
+test shared_lexical_fixture_zero_findings ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/reverify.rs (target/debug/deps/reverify-e70753535e10b9cb)
+
+running 7 tests
+test nf1_lex_diagnostics_make_policy_unknown ... ok
+test nf3_bom_offsets_index_original_bytes ... ok
+test nf7_policy_observes_set_option_mode ... ok
+test nf6_policy_flags_rejected_with_diff ... ok
+test nf2_diagnostics_have_file_attribution ... ok
+test nf4_scoped_set_option_and_open_do_not_end_instance_span ... ok
+test nf5_unlisted_commands_end_instance_span ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/scan.rs (target/debug/deps/scan-c5410926185bb5f7)
+
+running 10 tests
+test baseline_roundtrip_and_diff ... ok
+test clean_fixture_and_tightening_option ... ok
+test fingerprints_stable_under_line_shift ... ok
+test hazards_fixture_exact_counts_and_metadata ... ok
+test adversarial_fixture_has_zero_findings ... ok
+test json_and_jsonl_output ... ok
+test lexer_edge_cases ... ok
+test suppression_fixture_behavior ... ok
+test set_option_modes ... ok
+test tree_scan_ignore_patterns ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests lean_trust_scan
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+stable_test_EXIT=0
+=== msrv_test
+warning: unused manifest key: package.autolib
+   Compiling lean-trust-scan v0.1.7 (/home/proart/tmp/rootgate/lean-trust-scan)
+   Compiling lexer-conformance-corpus v0.1.0
+    Finished test [unoptimized + debuginfo] target(s) in 30.07s
+     Running unittests src/lib.rs (target/debug/deps/lean_trust_scan-f6fac58c89ab3dc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/lean_trust_scan-95d44d2a049fd5f6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-f8c915315c95ce0a)
+
+running 3 tests
+test cli_clean_exit_and_fail_on ... ok
+test cli_json_text_and_jsonl ... ok
+test cli_baseline_and_diff_gate ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.71s
+
+     Running tests/corpus_tests.rs (target/debug/deps/corpus_tests-c72a074e696f9d44)
+
+running 3 tests
+test corpus_snippets_are_all_discovered ... ok
+test lean_trust_scan_lexer_emits_no_diagnostics_on_corpus_snippets ... ok
+test lean_trust_scan_lexer_matches_corpus_except_documented_fractional_numeral ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/foldin.rs (target/debug/deps/foldin-db422255644a838d)
+
+running 9 tests
+test assertions_serialize_in_json ... ok
+test policy_run_policy_and_summary ... ok
+test policy_tri_state_outcomes ... ok
+test guarantee_subcommand_prints_machine_readable_descriptor ... ok
+test self_audit_no_process_spawn_or_dynamic_loading_calls ... ok
+test cli_deep_baseline_errors_cleanly_not_abort ... ok
+test cli_explicit_symlink_is_followed ... ok
+test cli_fail_on_empty_is_error ... ok
+test cli_forbid_eval_and_assert_no_gate_exit_codes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/golden.rs (target/debug/deps/golden-2f57c145743c5155)
+
+running 1 test
+test golden_challenge_results ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/outside_triage.rs (target/debug/deps/outside_triage-e62b658521db9456)
+
+running 5 tests
+test f8_suppression_records_carry_file_and_merge_preserves_it ... ok
+test f7_fail_on_any_includes_info_warnings_excludes_info ... ok
+test f5_partial_macro_rules_elab_rules_detected ... ok
+test f2_path_spelling_does_not_break_baseline_fingerprints ... ok
+test f1_coverage_complete_field_and_fail_closed_exit_3 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/regression.rs (target/debug/deps/regression-cdf9037be9a63a7b)
+
+running 16 tests
+test bom_prefixed_instance_classifies ... ok
+test commented_trailing_sorry_is_not_non_trailing ... ok
+test crlf_line_endings_do_not_break_scan ... ok
+test env_common_name_use_count_is_lexical ... ok
+test dotted_members_zero_findings ... ok
+test indented_instance_after_theorem ... ok
+test eval_bang_detected ... ok
+test indented_instance_as_first_construct ... ok
+test hostile_clean_zero_findings ... ok
+test instance_edges_classify_correctly ... ok
+test io_process_report_only ... ok
+test quote_swallow_finds_sorry ... ok
+test shared_lexical_fixture_zero_findings ... ok
+test unterminated_literals_emit_diagnostics ... ok
+test invalid_utf8_file_does_not_abort_tree_scan ... ok
+test json_deep_nesting_errors_cleanly ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reverify.rs (target/debug/deps/reverify-656c6d60e68f14c9)
+
+running 7 tests
+test nf3_bom_offsets_index_original_bytes ... ok
+test nf4_scoped_set_option_and_open_do_not_end_instance_span ... ok
+test nf1_lex_diagnostics_make_policy_unknown ... ok
+test nf7_policy_observes_set_option_mode ... ok
+test nf5_unlisted_commands_end_instance_span ... ok
+test nf2_diagnostics_have_file_attribution ... ok
+test nf6_policy_flags_rejected_with_diff ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scan.rs (target/debug/deps/scan-99ec086cf819d2bc)
+
+running 10 tests
+test clean_fixture_and_tightening_option ... ok
+test fingerprints_stable_under_line_shift ... ok
+test hazards_fixture_exact_counts_and_metadata ... ok
+test lexer_edge_cases ... ok
+test baseline_roundtrip_and_diff ... ok
+test adversarial_fixture_has_zero_findings ... ok
+test suppression_fixture_behavior ... ok
+test json_and_jsonl_output ... ok
+test set_option_modes ... ok
+test tree_scan_ignore_patterns ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests lean_trust_scan
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+msrv_test_EXIT=0
+=== clippy1101
+    Checking lean-trust-scan v0.1.7 (/home/proart/tmp/rootgate/lean-trust-scan)
+    Checking lexer-conformance-corpus v0.1.0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.54s
+clippy1101_EXIT=0
+=== fmt
+fmt_EXIT=0
+SUMMARY lean-trust-scan feat=none stable=0 msrv=0 clippy=0 fmt=0 prereg=0

@@ -226,7 +226,9 @@ are not in Challenge.lean or the Results entrypoints; those files are clean here
 prototype scanned only the three evidence files in scope.
 
 [unverified] Upstream crates.io name availability and overlap were not re-checked in this
-session (Stage-2 recorded availability; no network used). The crate has not been published.
+session (Stage-2 recorded availability; no network used). That session left the crate
+unpublished. The crate was subsequently published on crates.io; max version at this
+prose correction is 0.1.6. [verified-by-fetch]
 
 [speculation] Extending the hazard vocabulary to other provers (Coq Admitted, Isabelle
 sorry) or to other languages' unsafe/FFI review is plausible but not implemented or tested.
@@ -275,7 +277,7 @@ assert_no_pattern("sorry") Fail observed 516; assert_no_pattern("eval") Pass.
 --no-default-features --lib` (no_std + alloc) clean; repeated CLI runs
 byte-identical.
 
-Schema additions (crate unpublished; identifier stays `lean-trust-scan/scan/v1`
+Schema additions (identifier stays `lean-trust-scan/scan/v1`
 — backward-compatible additive fields): `counts_by_hazard` gains `io_process`;
 new top-level `file_errors`, `lex_diagnostics`, `assertions` arrays; optional
 `instance` field on sorry_in_instance findings; new guarantee descriptor schema.

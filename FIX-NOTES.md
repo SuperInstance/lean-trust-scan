@@ -1,6 +1,7 @@
 # FIX-NOTES — lean-trust-scan Stage-3 review fixes + Stage-4 fold-in
 
-Date: 2026-12-29. Publication remains HELD (nothing published). Scope: only
+Date: 2026-12-29. That session held publication (nothing published then). The crate
+was subsequently published on crates.io. Scope: only
 `gln-crates/stage3/lean-trust-scan/`. Review sources: `stage3/review/TRIAGE.md`,
 `stage3/review/rev-nonexec-static.md` (primary). Stage-4 donor (read-only):
 `stage4/no-exec-assert/`.
@@ -72,7 +73,7 @@ trust-scan splits the sorry family into two hazard kinds: `sorry` (429) and
 selector `sorry`, and `assert_no_pattern("sorry")` all sum the two kinds.
 `--fail-on any` gates on any finding regardless of kind (Info kinds included).
 
-## Schema changes (unpublished crate -> clean v2-style additions)
+## Schema changes (clean v2-style additions; crate later published)
 
 `scan/v1` JSON gains (all additive, always present):
 
